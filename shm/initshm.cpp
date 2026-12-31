@@ -44,7 +44,7 @@ void InitShm::initBoxThreshold()
             sBoxData *box = &(busData->box[j]); //插接葙
             for(int k=0; k<LINE_NUM_MAX; ++k) //三相
             {
-                initThresholdPowUnit(k, box->data.cur, 32000);
+                initThresholdPowUnit(k, box->data.cur, 63000);
                 initThresholdUnit(k, box->data.vol, 2750);//480
             }
 

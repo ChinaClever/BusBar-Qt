@@ -209,16 +209,21 @@ void DpAlarmThread::boxAlarm(sBoxData &box , int index )
             for(int i = 0 ; i < breaker_num ; i++){
                 alarmDataUnit(box.outputXBox.outputXPow[i]);
                 if(box.outputXBox.outputXPow[i].ialarm){
-                    box.boxOutputPowerAlarm = 2;
+                    box.boxOutputPowerAlarm[i] = 2;
+                }else{
+                    box.boxOutputPowerAlarm[i] = 0;
                 }
-                box.boxAlarm += box.boxOutputPowerAlarm;
+//                qDebug()<<i<< "     aaaaaaaa      "<<QString::number(box.boxOutputPowerAlarm[i]);
+                box.boxAlarm += box.boxOutputPowerAlarm[i];
             }
 
             alarmDataUnit(box.totalPow);
             if(box.totalPow.ialarm){
                 box.boxTotalPowerAlarm = 2;
+            }else{
+                box.boxTotalPowerAlarm = 0;
             }
-            box.boxAlarm += box.boxOutputPowerAlarm;
+//            box.boxAlarm += box.boxOutputPowerAlarm;
 
             if(box.phaseFlag == 0){//单相
                 for(int i  = 0 ; i < box.data.lineNum ; i++){
@@ -237,7 +242,7 @@ void DpAlarmThread::boxAlarm(sBoxData &box , int index )
                     box.boxAlarm += box.data.swAlarm[i];
                 }
             }
-            box.boxAlarm += box.boxTotalPowerAlarm + box.boxOutputPowerAlarm;
+            box.boxAlarm += box.boxTotalPowerAlarm;
         }
     } else {
         if(box.boxOffLineAlarm == 1) box.boxOffLineAlarm = 2;

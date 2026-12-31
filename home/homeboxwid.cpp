@@ -82,11 +82,13 @@ void HomeBoxWid::updateAlarmIcon(QLabel *lab)
     int curALarm = mData->boxCurAlarm;
     int envALarm = mData->boxEnvAlarm;
     int powAlarm = mData->boxPowerAlarm;
-    int outputPowerAlarm = mData->boxOutputPowerAlarm;
+    int outputPowerAlarm1 = mData->boxOutputPowerAlarm[0];
+    int outputPowerAlarm2 = mData->boxOutputPowerAlarm[1];
+    int outputPowerAlarm3 = mData->boxOutputPowerAlarm[2];
     int totalPowerAlarm = mData->boxTotalPowerAlarm;
-    if(volAlarm == 2 || curALarm == 2 || envALarm == 2 || powAlarm == 2 || outputPowerAlarm == 2 || totalPowerAlarm == 2) {
+    if(volAlarm == 2 || curALarm == 2 || envALarm == 2 || powAlarm == 2 || outputPowerAlarm1 == 2|| outputPowerAlarm2 == 2|| outputPowerAlarm3 == 2 || totalPowerAlarm == 2) {
         str = "boxalarm";
-    } else if(volAlarm == 1 || curALarm == 1 || envALarm == 1 || powAlarm == 1 || outputPowerAlarm == 1 || totalPowerAlarm == 1) {
+    } else if(volAlarm == 1 || curALarm == 1 || envALarm == 1 || powAlarm == 1 || outputPowerAlarm1 == 2|| outputPowerAlarm2 == 2|| outputPowerAlarm3 == 2 || totalPowerAlarm == 1) {
         str = "boxciralarm";
     } else {
         str = "boxonline";

@@ -434,7 +434,7 @@ void DpAlarmSlave::boxAlarm(sBoxData &box)
             for(int j = 0 ; j < breaker_num ; j++){
                 typeStr = tr("Output %1 有功功率").arg(j+1);
                 typeStrEn = tr("Output %1 active power").arg(j+1);
-                if(box.boxOutputPowerAlarm) {
+                if(box.boxOutputPowerAlarm[j]) {
                     unitAlarmPowerW(box, typeStr, msg, typeStrEn, msgEn, box.outputXBox.outputXPow[j], COM_RATE_POW , "kW");
                 }
             }
